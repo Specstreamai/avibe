@@ -3015,6 +3015,7 @@ def test_shipped_api_key_vendor_catalog_matches_its_schema() -> None:
     ("tavily", "search", "content"),
     ("exa", "search", "highlights"),
     ("keenable", "search", "snippet"),
+    ("specstream", "search", "snippet"),
     ("keenable-public", "search", "snippet"),
 ])
 def test_search_catalog_maps_only_snippets_without_page_text_or_surcharges(vendor, protocol, snippet) -> None:
@@ -3026,7 +3027,7 @@ def test_search_catalog_maps_only_snippets_without_page_text_or_surcharges(vendo
     service = search_service(vendor, protocol)
     assert set(service["request"]) == (
         {"method", "query", "results"} | ({"highlights"} if vendor == "exa" else set())
-        | ({"defaults"} if vendor in {"exa", "tavily", "keenable", "keenable-public"} else set())
+        | ({"defaults"} if vendor in {"exa", "tavily", "keenable", "specstream", "keenable-public"} else set())
     )
     assert set(service["result"]) == {"results", "url", "title", "snippet", "page_age"} | (
         {"reported_cost"} if vendor == "exa" else set()
@@ -3087,6 +3088,7 @@ def test_search_query_limits_use_only_documented_vendor_bounds() -> None:
         "tavily": None,
         "exa": None,
         "keenable": None,
+        "specstream": None,
         "exa-mcp": None,
         "parallel-mcp": None,
         "keenable-public": None,
@@ -3097,7 +3099,7 @@ def test_only_deepseek_search_auto_enrolls_model_sources() -> None:
     enrolled = [entry.id for entry in api_key_vendor_catalog() if entry.search and entry.search.get("auto_enroll")]
     assert enrolled == ["deepseek"]
     assert search_service("deepseek", "openai_chat")["auto_enroll"] is True
-    for vendor in ("tavily", "exa", "keenable"):
+    for vendor in ("tavily", "exa", "keenable", "specstream"):
         assert "auto_enroll" not in search_service(vendor, "search")
 
 
@@ -3119,7 +3121,7 @@ def test_model_search_auto_enrollment_matches_schema_and_runtime(auto_enroll) ->
             _validate_search_catalog(row["search"], protocol="openai_chat")
 
 
-@pytest.mark.parametrize("vendor", ["deepseek", "tavily", "exa", "keenable"])
+@pytest.mark.parametrize("vendor", ["deepseek", "tavily", "exa", "keenable", "specstream"])
 @pytest.mark.parametrize("results_max", [1, 5, 100, 101, 0, -1, True, 1.5, "100", None])
 def test_search_catalog_results_ceiling_matches_schema_and_runtime(vendor, results_max) -> None:
     catalog = json.loads(Path("vibe/data/api_key_vendors.json").read_text(encoding="utf-8"))

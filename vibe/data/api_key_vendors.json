@@ -312,6 +312,47 @@
     }
   },
   {
+    "id": "specstream",
+    "label": "SpecStream",
+    "official_base_url": "https://api.specstream.ai",
+    "protocol": "search",
+    "search": {
+      "service_id": "specstream/search",
+      "endpoint": "https://api.specstream.ai/v1/web-search",
+      "auth": "bearer",
+      "request": {
+        "method": "POST",
+        "query": "q",
+        "results": "num",
+        "defaults": {"speed": "fast"}
+      },
+      "result": {
+        "results": "data.sources",
+        "url": "url",
+        "title": "title",
+        "snippet": "snippet",
+        "page_age": "published"
+      },
+      "limits": {
+        "results_min": 1,
+        "results_max": 10,
+        "query_max_chars": null
+      },
+      "price": {
+        "unit": "search",
+        "usd_per_1k": 1.0,
+        "extra": [],
+        "as_of": "2026-12-03",
+        "url": "https://specstream.ai/search-api"
+      },
+      "free_check": null,
+      "service_refused_statuses": [400, 422],
+      "outcomes": {"credential": [401], "balance": [402], "limit": []},
+      "billing": {"nonempty_only": false, "unbilled_errors": []},
+      "tool_only": true
+    }
+  },
+  {
     "id": "exa-mcp",
     "label": "Exa (free)",
     "official_base_url": "https://mcp.exa.ai/mcp",

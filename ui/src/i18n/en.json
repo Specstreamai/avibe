@@ -3404,6 +3404,7 @@
           "tavily": "Basic web search with query-relevant snippets, designed for AI agents.",
           "exa": "Semantic web search with query-relevant highlights included in the search price.",
           "keenable": "Web search with query-relevant snippets, built for AI agents.",
+          "specstream": "Fast web search with a snippet and source URL for each result.",
           "exa-mcp": "Keyless Exa search. Free and IP rate-limited; no key or setup is required.",
           "keenable-public": "Keyless Keenable search. Free and IP rate-limited; no key or setup is required."
         },
